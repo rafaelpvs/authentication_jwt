@@ -1,0 +1,109 @@
+# Authentication JWT
+
+## Overview
+This project provides a JWT-based authentication system using Spring Boot. It supports the full authentication lifecycle, including:
+
+- User registration with email confirmation
+- Login with JWT issuance
+- Refresh tokens
+- Logout with token revocation
+- Token versioning to invalidate all sessions
+- Common JWT flows and security best practices
+
+The system is designed to support both **single-device logout** (invalidate only the current session) and **global logout** (invalidate all sessions for a user).
+
+## Core Concepts
+
+### Tokens
+- **Access Token (JWT)**: Short-lived token used to access protected resources.
+- **Refresh Token**: Long-lived token used to obtain a new access token without re-authentication.
+
+### Token Versioning
+A **token version** is stored per user. It is embedded in JWT claims. When the version changes, all existing access/refresh tokens become invalid. This enables **logout-all-devices**.
+
+### Token Revocation
+Refresh tokens (and optionally access tokens) are stored or tracked so they can be revoked during logout. This enables **logout-current-device**.
+
+## Authentication Flows
+
+### 1) Registration + Email Confirmation
+1. User submits registration data.
+2. System creates user in a **pending** state.
+3. System sends a confirmation email with a verification link/token.
+4. User confirms the email.
+5. User becomes **active** and can log in.
+
+### 2) Login
+1. User submits credentials.
+2. System validates credentials and account status.
+3. System issues:
+   - Access token (JWT)
+   - Refresh token
+4. Refresh token is persisted for revocation checks.
+
+### 3) Access Protected Resources
+1. Client includes access token in Authorization header: `Bearer <token>`.
+2. System validates token signature, expiration, and token version.
+3. Request proceeds if valid.
+
+### 4) Refresh Token
+1. Client sends refresh token.
+2. System validates:
+   - Token signature and expiration
+   - Revocation status
+   - Token version
+3. System issues a new access token (and optionally a new refresh token).
+
+### 5) Logout (Current Device)
+1. Client requests logout for the current session.
+2. System revokes the refresh token (and optionally access token).
+3. Current session becomes invalid, but other sessions remain active.
+
+### 6) Logout (All Devices)
+1. Client requests global logout.
+2. System increments user token version.
+3. All existing tokens become invalid on next validation.
+
+## JWT Claims (Suggested)
+Typical claims included in the JWT:
+
+- `sub`: User ID
+- `email`: User email
+- `roles`: User roles/authorities
+- `ver`: Token version
+- `iat`: Issued at
+- `exp`: Expiration time
+
+## Security Recommendations
+
+- Use short lifetimes for access tokens (e.g., 5–15 minutes).
+- Use longer lifetimes for refresh tokens (e.g., days/weeks).
+- Rotate refresh tokens on use to reduce replay risk.
+- Store refresh tokens securely (HTTP-only, Secure cookies or encrypted storage).
+- Enforce email confirmation before allowing login.
+- Consider rate limiting and account lockout on failed login attempts.
+
+## Configuration (High-Level)
+
+Common configuration areas include:
+
+- JWT secret or key pair
+- Access/refresh token expiration times
+- Email provider settings
+- Database persistence for users and refresh tokens
+
+Check [src/main/resources/application.yaml](src/main/resources/application.yaml) for project-specific configuration values.
+
+## Running the Project
+
+Use Gradle to run the application:
+
+- `./gradlew bootRun`
+
+## Testing
+
+- `./gradlew test`
+
+## Notes
+
+This documentation describes the authentication flows and features implemented by the project. If you need a concrete REST contract, map it to your actual controller endpoints and adjust names/paths as needed.
