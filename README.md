@@ -24,6 +24,35 @@ A **token version** is stored per user. It is embedded in JWT claims. When the v
 ### Token Revocation
 Refresh tokens (and optionally access tokens) are stored or tracked so they can be revoked during logout. This enables **logout-current-device**.
 
+## Architecture
+
+A clean, layered structure keeps the auth flows maintainable:
+
+com.example.auth
+├─ api               # controllers, DTOs, validation
+├─ application       # use cases (login, logout, refresh, confirm email)
+├─ domain            # entities, value objects, domain services
+├─ infrastructure    # persistence, email provider, JWT, token store
+└─ shared            # exceptions, utils, constants
+
+## Data Model (Recommended)
+
+### Users
+- `id` (UUID)
+- `email`
+- `password_hash`
+- `status` (PENDING/ACTIVE)
+- `token_version`
+- `created_at`
+
+### RefreshTokens
+- `id`
+- `user_id`
+- `token_hash`
+- `expires_at`
+- `revoked_at`
+- `device_id`
+
 ## Authentication Flows
 
 ### 1) Registration + Email Confirmation
