@@ -131,6 +131,17 @@ Use Gradle to run the application:
 
 - `./gradlew bootRun`
 
+## Development with Docker
+
+This project includes a Docker setup for local development with PostgreSQL.
+
+- Build and start services:
+   - `docker compose up --build`
+- Stop services:
+   - `docker compose down`
+
+The app runs on `http://localhost:8080` and connects to the database service defined in [docker-compose.yml](docker-compose.yml).
+
 ## Testing
 
 - `./gradlew test`
