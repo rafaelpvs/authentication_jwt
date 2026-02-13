@@ -12,6 +12,8 @@ This project provides a JWT-based authentication system using Spring Boot. It su
 
 The system is designed to support both **single-device logout** (invalidate only the current session) and **global logout** (invalidate all sessions for a user).
 
+All endpoints follow RESTful conventions for resource-oriented APIs.
+
 ## Core Concepts
 
 ### Tokens
