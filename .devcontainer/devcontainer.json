@@ -1,0 +1,23 @@
+{
+  "name": "Java 21 Development",
+  "image": "mcr.microsoft.com/devcontainers/java:21-bookworm",
+  "remoteEnv": {
+    "JAVA_HOME": "/usr/lib/jvm/msopenjdk-current"
+  },
+  "features": {
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "vscjava.vscode-java-pack",
+        "ms-docker.docker"
+      ]
+    }
+  },
+  "forwardPorts": [
+    8080,
+    5432
+  ],
+  "postCreateCommand": "./gradlew wrapper --gradle-version latest"
+}

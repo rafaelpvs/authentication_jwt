@@ -152,6 +152,28 @@ This project includes a Docker setup for local development with PostgreSQL.
 
 The app runs on `http://localhost:8080` and connects to the database service defined in [docker-compose.yml](docker-compose.yml).
 
+### Using Docker with Dev Containers
+
+Pick one place to run Docker commands and stick with it.
+
+**Option A: Run on your machine (host Docker)**
+
+- From your local terminal (not inside the dev container):
+   - `docker compose up -d`
+   - `docker ps`
+- Stop services:
+   - `docker compose down`
+
+**Option B: Run inside the dev container (Docker-in-Docker)**
+
+- From the dev container terminal:
+   - `docker compose up -d`
+   - `docker ps`
+- Stop services:
+   - `docker compose down`
+
+If you do not see the database container, you likely ran `docker compose` in a different place than where you are checking `docker ps`.
+
 ## Testing
 
 - `./gradlew test`
