@@ -95,6 +95,16 @@ com.example.auth
 2. System increments user token version.
 3. All existing tokens become invalid on next validation.
 
+## API Endpoints (Suggested)
+
+### Auth
+- `POST /auth/register` — create account (pending)
+- `POST /auth/confirm` — confirm email (token)
+- `POST /auth/login` — issue access + refresh tokens
+- `POST /auth/refresh` — refresh access token (optionally rotate refresh)
+- `POST /auth/logout` — revoke current refresh token
+- `POST /auth/logout-all` — invalidate all sessions (token version)
+
 ## JWT Claims (Suggested)
 Typical claims included in the JWT:
 
