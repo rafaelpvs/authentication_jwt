@@ -1,3 +1,21 @@
 spring:
   application:
     name: authentication_jwt
+  config:
+    import: optional:dotenv:.env
+  mail:
+    host: ${SMTP_HOST:localhost}
+    port: ${SMTP_PORT:587}
+    username: ${SMTP_USERNAME:}
+    password: ${SMTP_PASSWORD:}
+    properties:
+      mail:
+        smtp:
+          auth: ${SMTP_AUTH:true}
+          starttls:
+            enable: ${SMTP_STARTTLS_ENABLE:true}
+
+app:
+  mail:
+    from: ${SMTP_FROM:no-reply@localhost}
+    confirmation-base-url: ${APP_CONFIRMATION_BASE_URL:http://localhost:8080}

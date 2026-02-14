@@ -16,6 +16,8 @@ services:
     container_name: authentication_jwt_app
     depends_on:
       - db
+    env_file:
+      - .env
     environment:
       SPRING_PROFILES_ACTIVE: dev
       SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/auth_db
