@@ -3,6 +3,8 @@ spring:
     name: authentication_jwt
   config:
     import: optional:dotenv:.env
+  jpa:
+    open-in-view: false
   mail:
     host: ${SMTP_HOST:localhost}
     port: ${SMTP_PORT:587}
