@@ -4,7 +4,6 @@
 
 - Java 21
 - Docker + Docker Compose
-- Optional: VS Code Dev Container
 
 ## 1) Configure environment variables
 
@@ -73,7 +72,3 @@ Database logs:
 ```bash
 docker compose logs -f db
 ```
-
-## 7) Dev Container note
-
-If you run commands inside VS Code Dev Container, Docker commands may run in Docker-in-Docker environment. Keep using the same environment consistently when starting containers and checking status.
