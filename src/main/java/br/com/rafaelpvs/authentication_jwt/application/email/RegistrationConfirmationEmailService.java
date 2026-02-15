@@ -16,13 +16,13 @@ public class RegistrationConfirmationEmailService {
     private final TemplateEngine templateEngine;
 
     public void sendEmail(String to, String confirmationToken) {
-        String subject = "Confirm your email";
-        String confirmationLink = mailProperties.getConfirmationBaseUrl() + "/auth/confirm?token=" + confirmationToken;
+        var subject = "Confirm your email";
+        var confirmationLink = mailProperties.getConfirmationBaseUrl() + "/auth/confirm?token=" + confirmationToken;
         
-        Context context = new Context();
+        var context = new Context();
         context.setVariable("confirmationLink", confirmationLink);
         
-        String htmlBody = templateEngine.process("emails/confirmation", context);
+        var htmlBody = templateEngine.process("emails/confirmation", context);
         emailService.sendHtmlEmail(to, subject, htmlBody);
     }
 }
