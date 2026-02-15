@@ -1,24 +1,19 @@
 package br.com.rafaelpvs.authentication_jwt.application.email;
 
 import br.com.rafaelpvs.authentication_jwt.infrastructure.config.MailProperties;
+import lombok.AllArgsConstructor;
+
 import org.springframework.stereotype.Service;
 import org.thymeleaf.TemplateEngine;
 import org.thymeleaf.context.Context;
 
 @Service
+@AllArgsConstructor
 public class RegistrationConfirmationEmailService {
 
     private final EmailService emailService;
     private final MailProperties mailProperties;
     private final TemplateEngine templateEngine;
-
-    public RegistrationConfirmationEmailService(EmailService emailService, 
-                                                MailProperties mailProperties,
-                                                TemplateEngine templateEngine) {
-        this.emailService = emailService;
-        this.mailProperties = mailProperties;
-        this.templateEngine = templateEngine;
-    }
 
     public void sendEmail(String to, String confirmationToken) {
         String subject = "Confirm your email";

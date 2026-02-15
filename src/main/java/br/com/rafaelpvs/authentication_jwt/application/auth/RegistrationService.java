@@ -4,11 +4,11 @@ import br.com.rafaelpvs.authentication_jwt.application.email.RegistrationConfirm
 import br.com.rafaelpvs.authentication_jwt.application.user.UserService;
 import br.com.rafaelpvs.authentication_jwt.domain.user.User;
 import br.com.rafaelpvs.authentication_jwt.domain.user.UserStatus;
+import br.com.rafaelpvs.authentication_jwt.infrastructure.config.ConfirmTokenProperties;
 import br.com.rafaelpvs.authentication_jwt.infrastructure.mapper.ConfirmationTokenMapper;
 import br.com.rafaelpvs.authentication_jwt.infrastructure.persistence.ConfirmationTokenRepository;
 import lombok.AllArgsConstructor;
 
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -26,9 +26,7 @@ public class RegistrationService {
   private final ConfirmationTokenRepository confirmationTokenRepository;
   private final ConfirmationTokenMapper confirmationTokenMapper;
   private final RegistrationConfirmationEmailService registrationConfirmationEmailService;
-
-  @Value("${app.confirm-token.expiration-hours:24}")
-  private int tokenExpirationHours;
+  private final ConfirmTokenProperties confirmTokenProperties;
 
   public User register(User user) {
     validateEmailAvailability(user.getEmail());
@@ -52,7 +50,7 @@ public class RegistrationService {
 
   private String createAndSaveConfirmationToken(String email) {
     var token = UUID.randomUUID().toString();
-    var expiresAt = LocalDateTime.now().plusHours(tokenExpirationHours);
+    var expiresAt = LocalDateTime.now().plusHours(confirmTokenProperties.getExpirationHours());
     var confirmationToken = confirmationTokenMapper.toConfirmationToken(token, email, expiresAt);
     confirmationTokenRepository.save(confirmationToken);
     return token;
