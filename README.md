@@ -1,5 +1,11 @@
 # Authentication JWT
 
+## Documentation
+
+- Repository overview: this file
+- AI development conventions: [docs/AI_GUIDELINES.md](docs/AI_GUIDELINES.md)
+- Step-by-step run guide: [docs/RUN_PROJECT.md](docs/RUN_PROJECT.md)
+
 ## Overview
 This project provides a JWT-based authentication system using Spring Boot. It supports the full authentication lifecycle, including:
 
@@ -55,6 +61,14 @@ com.example.auth
 - `revoked_at`
 - `device_id`
 
+### ConfirmationTokens
+- `id`
+- `token`
+- `email`
+- `expires_at`
+- `used`
+- `created_at`
+
 ## Authentication Flows
 
 ### 1) Registration + Email Confirmation
@@ -98,9 +112,9 @@ com.example.auth
 ## API Endpoints (Suggested)
 
 ### Auth
-- `POST /auth/register` — create account (pending)
-- `POST /auth/confirm` — confirm email (token)
-- `POST /auth/login` — issue access + refresh tokens
+- `POST /auth/register` — create account (pending, sends confirmation email)
+- `POST /auth/confirm` — confirm email via token, activate account
+- `POST /auth/login` — issue access + refresh tokens (requires active account)
 - `POST /auth/refresh` — refresh access token (optionally rotate refresh)
 - `POST /auth/logout` — revoke current refresh token
 - `POST /auth/logout-all` — invalidate all sessions (token version)
@@ -124,6 +138,18 @@ Typical claims included in the JWT:
 - Enforce email confirmation before allowing login.
 - Consider rate limiting and account lockout on failed login attempts.
 
+## Implemented Features
+
+### Registration & Email Confirmation
+- User registers with email and password
+- Account created in **PENDING** status
+- Confirmation token generated (UUID) with configurable expiration (default 24h)
+- Confirmation email sent automatically
+- User confirms via token → account becomes **ACTIVE**
+- Only active accounts can log in
+- Confirmation token marked as used after validation
+- Expired/invalid tokens rejected
+
 ## Configuration (High-Level)
 
 Common configuration areas include:
@@ -132,6 +158,7 @@ Common configuration areas include:
 - Access/refresh token expiration times
 - Email provider settings
 - Database persistence for users and refresh tokens
+- **Confirmation token expiration** (hours): `app.confirm-token.expiration-hours`
 
 Check [src/main/resources/application.yaml](src/main/resources/application.yaml) for project-specific configuration values.
 
