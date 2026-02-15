@@ -13,7 +13,7 @@ public interface UserMapper {
   @Mapping(target = "id", ignore = true)
   @Mapping(target = "passwordHash", source = "password")
   @Mapping(target = "status", constant = "PENDING")
-  @Mapping(target = "tokenVersion", constant = "1")
+  @Mapping(target = "tokenVersion", constant = "1L")
   @Mapping(target = "createdAt", ignore = true)
   User registerRequestToUser(RegisterRequest request);
 
