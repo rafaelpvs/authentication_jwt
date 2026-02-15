@@ -19,7 +19,7 @@ public class SecurityConfig {
         .formLogin(AbstractHttpConfigurer::disable)
         .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .authorizeHttpRequests(auth -> auth
-            .requestMatchers("/auth/register").permitAll()
+            .requestMatchers("/email/test", "/auth/register", "/auth/confirm").permitAll()
             .anyRequest().authenticated())
         .build();
   }

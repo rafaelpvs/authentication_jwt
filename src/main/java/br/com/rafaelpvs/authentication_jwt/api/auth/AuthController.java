@@ -2,9 +2,14 @@ package br.com.rafaelpvs.authentication_jwt.api.auth;
 
 import br.com.rafaelpvs.authentication_jwt.api.auth.dto.RegisterRequest;
 import br.com.rafaelpvs.authentication_jwt.api.auth.dto.RegisterResponse;
+import br.com.rafaelpvs.authentication_jwt.api.auth.dto.ConfirmEmailRequest;
+import br.com.rafaelpvs.authentication_jwt.api.auth.dto.ConfirmEmailResponse;
 import br.com.rafaelpvs.authentication_jwt.application.auth.RegistrationService;
+import br.com.rafaelpvs.authentication_jwt.application.auth.EmailConfirmationService;
 import br.com.rafaelpvs.authentication_jwt.infrastructure.mapper.UserMapper;
 import jakarta.validation.Valid;
+import lombok.AllArgsConstructor;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -14,15 +19,12 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/auth")
+@AllArgsConstructor
 public class AuthController {
 
   private final RegistrationService registrationService;
+  private final EmailConfirmationService emailConfirmationService;
   private final UserMapper userMapper;
-
-  public AuthController(RegistrationService registrationService, UserMapper userMapper) {
-    this.registrationService = registrationService;
-    this.userMapper = userMapper;
-  }
 
   @PostMapping("/register")
   public ResponseEntity<RegisterResponse> register(@Valid @RequestBody RegisterRequest request) {
@@ -30,5 +32,12 @@ public class AuthController {
     var savedUser = registrationService.register(user);
     var response = userMapper.userToRegisterResponse(savedUser);
     return ResponseEntity.status(HttpStatus.CREATED).body(response);
+  }
+
+  @PostMapping("/confirm")
+  public ResponseEntity<ConfirmEmailResponse> confirmEmail(@Valid @RequestBody ConfirmEmailRequest request) {
+    var user = emailConfirmationService.confirmEmail(request.token());
+    var response = userMapper.userToConfirmEmailResponse(user);
+    return ResponseEntity.ok(response);
   }
 }

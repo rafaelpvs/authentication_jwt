@@ -21,3 +21,5 @@ app:
   mail:
     from: ${SMTP_FROM:no-reply@localhost}
     confirmation-base-url: ${APP_CONFIRMATION_BASE_URL:http://localhost:8080}
+  confirm-token:
+    expiration-hours: ${CONFIRMATION_TOKEN_EXPIRATION_HOURS:24}
