@@ -17,6 +17,10 @@ Create `.env` in repository root (if not present):
 - `APP_CONFIRMATION_BASE_URL`
 - `CONFIRMATION_TOKEN_EXPIRATION_HOURS` (optional, default 24)
 
+Optional runtime toggle:
+
+- `APP_MAIL_MOCK_ENABLED` (`false` by default)
+
 ## 2) Start infrastructure (PostgreSQL)
 
 From repository root:
@@ -49,6 +53,12 @@ Application URL:
 docker compose --profile app up --build
 ```
 
+With mock email enabled:
+
+```bash
+APP_MAIL_MOCK_ENABLED=true docker compose --profile app up --build
+```
+
 Stop:
 
 ```bash
@@ -69,6 +79,12 @@ Start database + app with remote debug enabled (`5005`):
 
 ```bash
 docker compose --profile debug up --build
+```
+
+With mock email enabled:
+
+```bash
+APP_MAIL_MOCK_ENABLED=true docker compose --profile debug up --build
 ```
 
 Attach debugger to:

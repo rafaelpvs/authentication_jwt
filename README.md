@@ -176,6 +176,8 @@ This project includes a Docker setup for local development with PostgreSQL.
 
 - Start:
    - `docker compose --profile app up --build`
+- Start with mock email enabled:
+   - `APP_MAIL_MOCK_ENABLED=true docker compose --profile app up --build`
 - Logs:
    - `docker compose --profile app logs -f app`
 - Stop:
@@ -187,11 +189,18 @@ The app runs on `http://localhost:8080` and connects to the database service def
 
 - Start app in debug mode (opens debug port `5005`):
    - `docker compose --profile debug up --build`
+- Start in debug mode with mock email enabled:
+   - `APP_MAIL_MOCK_ENABLED=true docker compose --profile debug up --build`
 - Attach your IDE debugger to `localhost:5005`.
 - Logs:
    - `docker compose --profile debug logs -f app-debug`
 - Stop services:
    - `docker compose --profile debug down`
+
+### Email behavior
+
+- Default behavior uses real SMTP email service.
+- Set `APP_MAIL_MOCK_ENABLED=true` to use mock email service.
 
 Use the same profile on `up` and `down` to avoid network/container leftovers.
 
