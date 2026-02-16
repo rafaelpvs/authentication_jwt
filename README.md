@@ -172,10 +172,14 @@ Use Gradle to run the application:
 
 This project includes a Docker setup for local development with PostgreSQL.
 
-- Build and start services:
+### Normal mode
+
+- Start:
    - `docker compose --profile app up --build`
-- Stop services:
-   - `docker compose down`
+- Logs:
+   - `docker compose --profile app logs -f app`
+- Stop:
+   - `docker compose --profile app down`
 
 The app runs on `http://localhost:8080` and connects to the database service defined in [docker-compose.yml](docker-compose.yml).
 
@@ -184,8 +188,12 @@ The app runs on `http://localhost:8080` and connects to the database service def
 - Start app in debug mode (opens debug port `5005`):
    - `docker compose --profile debug up --build`
 - Attach your IDE debugger to `localhost:5005`.
+- Logs:
+   - `docker compose --profile debug logs -f app-debug`
 - Stop services:
    - `docker compose --profile debug down`
+
+Use the same profile on `up` and `down` to avoid network/container leftovers.
 
 ## Testing
 
