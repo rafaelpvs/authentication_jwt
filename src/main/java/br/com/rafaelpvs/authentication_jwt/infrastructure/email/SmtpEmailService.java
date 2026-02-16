@@ -4,11 +4,13 @@ import br.com.rafaelpvs.authentication_jwt.application.email.EmailService;
 import br.com.rafaelpvs.authentication_jwt.infrastructure.config.MailProperties;
 import jakarta.mail.MessagingException;
 import jakarta.mail.internet.MimeMessage;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.mail.javamail.JavaMailSender;
 import org.springframework.mail.javamail.MimeMessageHelper;
 import org.springframework.stereotype.Service;
 
 @Service
+@ConditionalOnProperty(prefix = MailProperties.PREFIX, name = MailProperties.MOCK_ENABLED_PROPERTY, havingValue = "false", matchIfMissing = true)
 public class SmtpEmailService implements EmailService {
 
     private final JavaMailSender mailSender;

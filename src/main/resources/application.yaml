@@ -19,6 +19,7 @@ spring:
 
 app:
   mail:
+    mock-enabled: ${APP_MAIL_MOCK_ENABLED:false}
     from: ${SMTP_FROM:no-reply@localhost}
     confirmation-base-url: ${APP_CONFIRMATION_BASE_URL:http://localhost:8080}
   confirm-token:

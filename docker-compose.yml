@@ -26,6 +26,7 @@ services:
       SPRING_DATASOURCE_PASSWORD: auth_password
       SPRING_JPA_HIBERNATE_DDL_AUTO: validate
       SPRING_FLYWAY_ENABLED: "true"
+      APP_MAIL_MOCK_ENABLED: ${APP_MAIL_MOCK_ENABLED:-false}
     ports:
       - "8080:8080"
     volumes:
@@ -52,6 +53,7 @@ services:
       SPRING_DATASOURCE_PASSWORD: auth_password
       SPRING_JPA_HIBERNATE_DDL_AUTO: validate
       SPRING_FLYWAY_ENABLED: "true"
+      APP_MAIL_MOCK_ENABLED: ${APP_MAIL_MOCK_ENABLED:-false}
     ports:
       - "8080:8080"
       - "5005:5005"

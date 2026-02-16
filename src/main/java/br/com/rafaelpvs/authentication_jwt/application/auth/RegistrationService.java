@@ -10,6 +10,9 @@ import br.com.rafaelpvs.authentication_jwt.infrastructure.mapper.ConfirmationTok
 import br.com.rafaelpvs.authentication_jwt.infrastructure.persistence.ConfirmationTokenRepository;
 import lombok.AllArgsConstructor;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.core.env.Environment;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -22,12 +25,15 @@ import java.util.UUID;
 @AllArgsConstructor
 public class RegistrationService {
 
+  private static final Logger logger = LoggerFactory.getLogger(RegistrationService.class);
+
   private final UserService userService;
   private final PasswordEncoder passwordEncoder;
   private final ConfirmationTokenRepository confirmationTokenRepository;
   private final ConfirmationTokenMapper confirmationTokenMapper;
   private final RegistrationConfirmationEmailService registrationConfirmationEmailService;
   private final ConfirmTokenProperties confirmTokenProperties;
+  private final Environment environment;
 
   public User register(User user) {
     validateEmailAvailability(user.getEmail());
@@ -58,6 +64,9 @@ public class RegistrationService {
   }
 
   private void sendConfirmationEmail(String email, String token) {
+    if (environment.matchesProfiles("dev")) {
+      logger.info("Generated confirmation token for email={} token={}", email, token);
+    }
     registrationConfirmationEmailService.sendEmail(email, token);
   }
 }
