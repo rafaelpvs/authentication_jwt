@@ -1,5 +1,6 @@
 package br.com.rafaelpvs.authentication_jwt.application.auth;
 
+import br.com.rafaelpvs.authentication_jwt.application.auth.exception.ConfirmationTokenException;
 import br.com.rafaelpvs.authentication_jwt.application.user.UserService;
 import br.com.rafaelpvs.authentication_jwt.domain.user.ConfirmationToken;
 import br.com.rafaelpvs.authentication_jwt.domain.user.User;
@@ -29,13 +30,13 @@ public class EmailConfirmationService {
 
   private ConfirmationToken getConfirmationTokenOrThrow(String token) {
     return confirmationTokenRepository.findByToken(token)
-        .orElseThrow(() -> new IllegalArgumentException("Invalid confirmation token"));
+        .orElseThrow(() -> new ConfirmationTokenException("Invalid confirmation token"));
   }
 
   private void validateConfirmationToken(
       ConfirmationToken confirmationToken) {
     if (!confirmationToken.isValid()) {
-      throw new IllegalArgumentException("Token is invalid or expired");
+      throw new ConfirmationTokenException("Token is invalid or expired");
     }
   }
 

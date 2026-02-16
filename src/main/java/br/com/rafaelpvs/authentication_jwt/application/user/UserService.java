@@ -1,5 +1,6 @@
 package br.com.rafaelpvs.authentication_jwt.application.user;
 
+import br.com.rafaelpvs.authentication_jwt.application.user.exception.UserNotFoundException;
 import br.com.rafaelpvs.authentication_jwt.domain.user.User;
 import br.com.rafaelpvs.authentication_jwt.infrastructure.persistence.UserRepository;
 import lombok.AllArgsConstructor;
@@ -17,7 +18,7 @@ public class UserService {
 
   public User findByEmailOrThrow(String email) {
     return userRepository.findByEmail(email)
-        .orElseThrow(() -> new IllegalArgumentException("User not found"));
+        .orElseThrow(() -> new UserNotFoundException("User not found"));
   }
 
   public User save(User user) {

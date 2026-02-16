@@ -1,6 +1,7 @@
 package br.com.rafaelpvs.authentication_jwt.application.auth;
 
 import br.com.rafaelpvs.authentication_jwt.application.email.RegistrationConfirmationEmailService;
+import br.com.rafaelpvs.authentication_jwt.application.auth.exception.EmailAlreadyRegisteredException;
 import br.com.rafaelpvs.authentication_jwt.application.user.UserService;
 import br.com.rafaelpvs.authentication_jwt.domain.user.User;
 import br.com.rafaelpvs.authentication_jwt.domain.user.UserStatus;
@@ -38,7 +39,7 @@ public class RegistrationService {
 
   private void validateEmailAvailability(String email) {
     if (userService.existsByEmail(email)) {
-      throw new IllegalArgumentException("Email already registered");
+      throw new EmailAlreadyRegisteredException("Email already registered");
     }
   }
 
