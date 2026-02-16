@@ -14,6 +14,7 @@ services:
   app:
     build: .
     container_name: authentication_jwt_app
+    profiles: ["app"]
     depends_on:
       - db
     env_file:
@@ -27,6 +28,33 @@ services:
       SPRING_FLYWAY_ENABLED: "true"
     ports:
       - "8080:8080"
+    volumes:
+      - .:/workspace
+
+  app-debug:
+    build: .
+    container_name: authentication_jwt_app_debug
+    profiles: ["debug"]
+    command:
+      [
+        "sh",
+        "-lc",
+        "./gradlew --no-daemon bootJar && APP_JAR=$$(ls build/libs/*.jar | grep -v -- '-plain' | head -n 1) && java -agentlib:jdwp=transport=dt_socket,server=y,suspend=n,address=*:5005 -jar \"$$APP_JAR\""
+      ]
+    depends_on:
+      - db
+    env_file:
+      - .env
+    environment:
+      SPRING_PROFILES_ACTIVE: dev
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/auth_db
+      SPRING_DATASOURCE_USERNAME: auth_user
+      SPRING_DATASOURCE_PASSWORD: auth_password
+      SPRING_JPA_HIBERNATE_DDL_AUTO: validate
+      SPRING_FLYWAY_ENABLED: "true"
+    ports:
+      - "8080:8080"
+      - "5005:5005"
     volumes:
       - .:/workspace
 
