@@ -44,7 +44,7 @@ Application URL:
 ## 4) Run full stack with Docker Compose
 
 ```bash
-docker compose up --build
+docker compose --profile app up --build
 ```
 
 Stop:
@@ -53,13 +53,32 @@ Stop:
 docker compose down
 ```
 
-## 5) Run tests
+## 5) Run app in Docker debug mode
+
+Start database + app with remote debug enabled (`5005`):
+
+```bash
+docker compose --profile debug up --build
+```
+
+Attach debugger to:
+
+- Host: `localhost`
+- Port: `5005`
+
+Stop debug stack:
+
+```bash
+docker compose --profile debug down
+```
+
+## 6) Run tests
 
 ```bash
 ./gradlew test
 ```
 
-## 6) Useful logs
+## 7) Useful logs
 
 Application logs:
 
