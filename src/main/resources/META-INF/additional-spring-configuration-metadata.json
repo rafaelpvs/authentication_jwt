@@ -1,0 +1,19 @@
+{
+  "properties": [
+    {
+      "name": "app.jwt.private-key",
+      "type": "java.lang.String",
+      "description": "Base64 DER PKCS8 RSA private key used to sign access JWT tokens."
+    },
+    {
+      "name": "app.jwt.public-key",
+      "type": "java.lang.String",
+      "description": "Base64 DER X509 RSA public key used by JWT infrastructure."
+    },
+    {
+      "name": "app.jwt.access-token-expiration-minutes",
+      "type": "java.lang.Long",
+      "description": "Access token expiration time in minutes."
+    }
+  ]
+}

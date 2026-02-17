@@ -24,3 +24,7 @@ app:
     confirmation-base-url: ${APP_CONFIRMATION_BASE_URL:http://localhost:8080}
   confirm-token:
     expiration-hours: ${CONFIRMATION_TOKEN_EXPIRATION_HOURS:24}
+  jwt:
+    private-key: classpath:keys/private.pem
+    public-key: classpath:keys/public.pem
+    access-token-expiration-minutes: ${APP_JWT_ACCESS_TOKEN_EXPIRATION_MINUTES:15}

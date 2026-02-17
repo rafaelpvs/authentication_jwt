@@ -3,6 +3,7 @@ package br.com.rafaelpvs.authentication_jwt.application.user;
 import br.com.rafaelpvs.authentication_jwt.application.user.exception.UserNotFoundException;
 import br.com.rafaelpvs.authentication_jwt.domain.user.User;
 import br.com.rafaelpvs.authentication_jwt.infrastructure.persistence.UserRepository;
+import java.util.Optional;
 import lombok.AllArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -14,6 +15,10 @@ public class UserService {
 
   public boolean existsByEmail(String email) {
     return userRepository.existsByEmail(email);
+  }
+
+  public Optional<User> findByEmail(String email) {
+    return userRepository.findByEmail(email);
   }
 
   public User findByEmailOrThrow(String email) {

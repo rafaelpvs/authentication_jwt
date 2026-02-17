@@ -2,6 +2,8 @@ package br.com.rafaelpvs.authentication_jwt.api.error;
 
 import br.com.rafaelpvs.authentication_jwt.application.auth.exception.ConfirmationTokenException;
 import br.com.rafaelpvs.authentication_jwt.application.auth.exception.EmailAlreadyRegisteredException;
+import br.com.rafaelpvs.authentication_jwt.application.auth.exception.InvalidCredentialsException;
+import br.com.rafaelpvs.authentication_jwt.application.auth.exception.UserNotActiveException;
 import br.com.rafaelpvs.authentication_jwt.application.user.exception.UserNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
 import java.time.Instant;
@@ -29,6 +31,20 @@ public class GlobalExceptionHandler {
       ConfirmationTokenException ex,
       HttpServletRequest request) {
     return buildResponse(HttpStatus.BAD_REQUEST, ex.getMessage(), request, Map.of());
+  }
+
+  @ExceptionHandler(InvalidCredentialsException.class)
+  public ResponseEntity<ApiErrorResponse> handleInvalidCredentials(
+      InvalidCredentialsException ex,
+      HttpServletRequest request) {
+    return buildResponse(HttpStatus.UNAUTHORIZED, ex.getMessage(), request, Map.of());
+  }
+
+  @ExceptionHandler(UserNotActiveException.class)
+  public ResponseEntity<ApiErrorResponse> handleUserNotActive(
+      UserNotActiveException ex,
+      HttpServletRequest request) {
+    return buildResponse(HttpStatus.FORBIDDEN, ex.getMessage(), request, Map.of());
   }
 
   @ExceptionHandler(UserNotFoundException.class)

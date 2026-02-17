@@ -4,6 +4,9 @@ import br.com.rafaelpvs.authentication_jwt.api.auth.dto.RegisterRequest;
 import br.com.rafaelpvs.authentication_jwt.api.auth.dto.RegisterResponse;
 import br.com.rafaelpvs.authentication_jwt.api.auth.dto.ConfirmEmailRequest;
 import br.com.rafaelpvs.authentication_jwt.api.auth.dto.ConfirmEmailResponse;
+import br.com.rafaelpvs.authentication_jwt.api.auth.dto.LoginRequest;
+import br.com.rafaelpvs.authentication_jwt.api.auth.dto.LoginResponse;
+import br.com.rafaelpvs.authentication_jwt.application.auth.LoginService;
 import br.com.rafaelpvs.authentication_jwt.application.auth.RegistrationService;
 import br.com.rafaelpvs.authentication_jwt.application.auth.EmailConfirmationService;
 import br.com.rafaelpvs.authentication_jwt.infrastructure.mapper.UserMapper;
@@ -24,6 +27,7 @@ public class AuthController {
 
   private final RegistrationService registrationService;
   private final EmailConfirmationService emailConfirmationService;
+  private final LoginService loginService;
   private final UserMapper userMapper;
 
   @PostMapping("/register")
@@ -38,6 +42,13 @@ public class AuthController {
   public ResponseEntity<ConfirmEmailResponse> confirmEmail(@Valid @RequestBody ConfirmEmailRequest request) {
     var user = emailConfirmationService.confirmEmail(request.token());
     var response = userMapper.userToConfirmEmailResponse(user);
+    return ResponseEntity.ok(response);
+  }
+
+  @PostMapping("/login")
+  public ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest request) {
+    var result = loginService.login(request.email(), request.password());
+    var response = new LoginResponse(result.accessToken(), "Bearer", result.expiresInSeconds());
     return ResponseEntity.ok(response);
   }
 }
