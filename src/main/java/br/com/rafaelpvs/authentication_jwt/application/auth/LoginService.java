@@ -1,16 +1,22 @@
 package br.com.rafaelpvs.authentication_jwt.application.auth;
 
 import br.com.rafaelpvs.authentication_jwt.application.auth.exception.InvalidCredentialsException;
+import br.com.rafaelpvs.authentication_jwt.application.auth.exception.InvalidRefreshTokenException;
 import br.com.rafaelpvs.authentication_jwt.application.auth.exception.UserNotActiveException;
 import br.com.rafaelpvs.authentication_jwt.application.user.UserService;
 import br.com.rafaelpvs.authentication_jwt.domain.user.User;
 import br.com.rafaelpvs.authentication_jwt.domain.user.UserStatus;
+import br.com.rafaelpvs.authentication_jwt.infrastructure.security.JwtRefreshTokenService;
 import br.com.rafaelpvs.authentication_jwt.infrastructure.security.JwtTokenService;
 import lombok.AllArgsConstructor;
+
+import java.util.UUID;
+
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.AuthenticationException;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 @Service
 @AllArgsConstructor
@@ -19,12 +25,38 @@ public class LoginService {
   private final UserService userService;
   private final AuthenticationManager authenticationManager;
   private final JwtTokenService jwtTokenService;
+  private final JwtRefreshTokenService jwtRefreshTokenService;
 
   public LoginResult login(String email, String rawPassword) {
     var user = buscarUsuarioPorEmail(email);
     validateUserIsActive(user);
     authenticate(email, rawPassword);
-    return jwtTokenService.generateAccessToken(user);
+    var accessToken = jwtTokenService.generate(user);
+    var refreshToken = jwtRefreshTokenService.generate(user);
+    return new LoginResult(accessToken.token(), accessToken.expiresInSeconds(), refreshToken);
+  }
+
+  @Transactional
+  public LoginResult refresh(String refreshToken) {
+    var userId = extractUserId(refreshToken);
+    var user = userService.findByIdOrThrow(userId);
+    validateUserIsActive(user);
+
+    if (!jwtRefreshTokenService.isValidForUser(refreshToken, user)) {
+      throw new InvalidRefreshTokenException("Invalid refresh token");
+    }
+
+    var accessToken = jwtTokenService.generate(user);
+    var rotatedRefreshToken = jwtRefreshTokenService.rotate(refreshToken, user);
+    return new LoginResult(accessToken.token(), accessToken.expiresInSeconds(), rotatedRefreshToken);
+  }
+
+  private UUID extractUserId(String refreshToken) {
+    try {
+      return jwtRefreshTokenService.extractUserId(refreshToken);
+    } catch (IllegalArgumentException ex) {
+      throw new InvalidRefreshTokenException("Invalid refresh token");
+    }
   }
 
   private User buscarUsuarioPorEmail(String email) {
@@ -46,6 +78,6 @@ public class LoginService {
     }
   }
 
-  public record LoginResult(String accessToken, long expiresInSeconds) {
+  public record LoginResult(String accessToken, long expiresInSeconds, String refreshToken) {
   }
 }
