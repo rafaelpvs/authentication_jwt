@@ -6,6 +6,7 @@ import br.com.rafaelpvs.authentication_jwt.api.auth.dto.ConfirmEmailRequest;
 import br.com.rafaelpvs.authentication_jwt.api.auth.dto.ConfirmEmailResponse;
 import br.com.rafaelpvs.authentication_jwt.api.auth.dto.LoginRequest;
 import br.com.rafaelpvs.authentication_jwt.api.auth.dto.LoginResponse;
+import br.com.rafaelpvs.authentication_jwt.api.auth.dto.RefreshTokenRequest;
 import br.com.rafaelpvs.authentication_jwt.application.auth.LoginService;
 import br.com.rafaelpvs.authentication_jwt.application.auth.RegistrationService;
 import br.com.rafaelpvs.authentication_jwt.application.auth.EmailConfirmationService;
@@ -48,7 +49,22 @@ public class AuthController {
   @PostMapping("/login")
   public ResponseEntity<LoginResponse> login(@Valid @RequestBody LoginRequest request) {
     var result = loginService.login(request.email(), request.password());
-    var response = new LoginResponse(result.accessToken(), "Bearer", result.expiresInSeconds());
+    var response = new LoginResponse(
+        result.accessToken(),
+        result.refreshToken(),
+        "Bearer",
+        result.expiresInSeconds());
+    return ResponseEntity.ok(response);
+  }
+
+  @PostMapping("/refresh")
+  public ResponseEntity<LoginResponse> refresh(@Valid @RequestBody RefreshTokenRequest request) {
+    var result = loginService.refresh(request.refreshToken());
+    var response = new LoginResponse(
+        result.accessToken(),
+        result.refreshToken(),
+        "Bearer",
+        result.expiresInSeconds());
     return ResponseEntity.ok(response);
   }
 }

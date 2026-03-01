@@ -3,6 +3,7 @@ package br.com.rafaelpvs.authentication_jwt.api.error;
 import br.com.rafaelpvs.authentication_jwt.application.auth.exception.ConfirmationTokenException;
 import br.com.rafaelpvs.authentication_jwt.application.auth.exception.EmailAlreadyRegisteredException;
 import br.com.rafaelpvs.authentication_jwt.application.auth.exception.InvalidCredentialsException;
+import br.com.rafaelpvs.authentication_jwt.application.auth.exception.InvalidRefreshTokenException;
 import br.com.rafaelpvs.authentication_jwt.application.auth.exception.UserNotActiveException;
 import br.com.rafaelpvs.authentication_jwt.application.user.exception.UserNotFoundException;
 import jakarta.servlet.http.HttpServletRequest;
@@ -36,6 +37,13 @@ public class GlobalExceptionHandler {
   @ExceptionHandler(InvalidCredentialsException.class)
   public ResponseEntity<ApiErrorResponse> handleInvalidCredentials(
       InvalidCredentialsException ex,
+      HttpServletRequest request) {
+    return buildResponse(HttpStatus.UNAUTHORIZED, ex.getMessage(), request, Map.of());
+  }
+
+  @ExceptionHandler(InvalidRefreshTokenException.class)
+  public ResponseEntity<ApiErrorResponse> handleInvalidRefreshToken(
+      InvalidRefreshTokenException ex,
       HttpServletRequest request) {
     return buildResponse(HttpStatus.UNAUTHORIZED, ex.getMessage(), request, Map.of());
   }
