@@ -13,6 +13,7 @@ public class JwtProperties {
   private RSAPrivateKey privateKey;
   private RSAPublicKey publicKey;
   private long accessTokenExpirationMinutes = 15;
+  private long refreshTokenExpirationDays = 7;
 
   public RSAPrivateKey getPrivateKey() {
     return privateKey;
@@ -36,5 +37,13 @@ public class JwtProperties {
 
   public void setAccessTokenExpirationMinutes(long accessTokenExpirationMinutes) {
     this.accessTokenExpirationMinutes = accessTokenExpirationMinutes;
+  }
+
+  public long getRefreshTokenExpirationDays() {
+    return refreshTokenExpirationDays;
+  }
+
+  public void setRefreshTokenExpirationDays(long refreshTokenExpirationDays) {
+    this.refreshTokenExpirationDays = refreshTokenExpirationDays;
   }
 }

@@ -1,6 +1,5 @@
 package br.com.rafaelpvs.authentication_jwt.infrastructure.security;
 
-import br.com.rafaelpvs.authentication_jwt.application.auth.LoginService.LoginResult;
 import br.com.rafaelpvs.authentication_jwt.domain.user.User;
 import br.com.rafaelpvs.authentication_jwt.infrastructure.config.JwtProperties;
 import java.time.Instant;
@@ -17,7 +16,7 @@ public class JwtTokenService {
   private final JwtProperties jwtProperties;
   private final JwtEncoder jwtEncoder;
 
-  public LoginResult generateAccessToken(User user) {
+  public AccessTokenResult generate(User user) {
     var now = Instant.now();
     var expirationSeconds = jwtProperties.getAccessTokenExpirationMinutes() * 60;
     var expiresAt = now.plusSeconds(expirationSeconds);
@@ -32,6 +31,9 @@ public class JwtTokenService {
 
     var token = jwtEncoder.encode(JwtEncoderParameters.from(claims)).getTokenValue();
 
-    return new LoginResult(token, expirationSeconds);
+    return new AccessTokenResult(token, expirationSeconds);
+  }
+
+  public record AccessTokenResult(String token, long expiresInSeconds) {
   }
 }

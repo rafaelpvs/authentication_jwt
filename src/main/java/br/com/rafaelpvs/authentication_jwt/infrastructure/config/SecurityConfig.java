@@ -33,7 +33,7 @@ public class SecurityConfig {
         .formLogin(AbstractHttpConfigurer::disable)
         .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
         .authorizeHttpRequests(auth -> auth
-            .requestMatchers("/auth/register", "/auth/confirm", "/auth/login").permitAll()
+            .requestMatchers("/auth/register", "/auth/confirm", "/auth/login", "/auth/refresh").permitAll()
             .anyRequest().authenticated())
         .build();
   }
