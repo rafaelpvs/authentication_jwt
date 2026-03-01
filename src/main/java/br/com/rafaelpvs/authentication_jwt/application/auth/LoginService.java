@@ -51,6 +51,15 @@ public class LoginService {
     return new LoginResult(accessToken.token(), accessToken.expiresInSeconds(), rotatedRefreshToken);
   }
 
+  @Transactional
+  public void logout(String refreshToken) {
+    try {
+      jwtRefreshTokenService.revoke(refreshToken);
+    } catch (IllegalArgumentException ex) {
+      // token já inválido ou inexistente, logout idempotente
+    }
+  }
+
   private UUID extractUserId(String refreshToken) {
     try {
       return jwtRefreshTokenService.extractUserId(refreshToken);

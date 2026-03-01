@@ -6,6 +6,7 @@ import br.com.rafaelpvs.authentication_jwt.api.auth.dto.ConfirmEmailRequest;
 import br.com.rafaelpvs.authentication_jwt.api.auth.dto.ConfirmEmailResponse;
 import br.com.rafaelpvs.authentication_jwt.api.auth.dto.LoginRequest;
 import br.com.rafaelpvs.authentication_jwt.api.auth.dto.LoginResponse;
+import br.com.rafaelpvs.authentication_jwt.api.auth.dto.LogoutRequest;
 import br.com.rafaelpvs.authentication_jwt.api.auth.dto.RefreshTokenRequest;
 import br.com.rafaelpvs.authentication_jwt.application.auth.LoginService;
 import br.com.rafaelpvs.authentication_jwt.application.auth.RegistrationService;
@@ -66,5 +67,11 @@ public class AuthController {
         "Bearer",
         result.expiresInSeconds());
     return ResponseEntity.ok(response);
+  }
+
+  @PostMapping("/logout")
+  public ResponseEntity<Void> logout(@Valid @RequestBody LogoutRequest request) {
+    loginService.logout(request.refreshToken());
+    return ResponseEntity.noContent().build();
   }
 }
