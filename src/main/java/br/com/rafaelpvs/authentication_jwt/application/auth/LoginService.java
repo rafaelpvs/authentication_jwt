@@ -12,6 +12,9 @@ import lombok.AllArgsConstructor;
 
 import java.util.UUID;
 
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.AuthenticationException;
@@ -21,6 +24,8 @@ import org.springframework.transaction.annotation.Transactional;
 @Service
 @AllArgsConstructor
 public class LoginService {
+
+  private static final Logger logger = LoggerFactory.getLogger(LoginService.class);
 
   private final UserService userService;
   private final AuthenticationManager authenticationManager;
@@ -56,7 +61,7 @@ public class LoginService {
     try {
       jwtRefreshTokenService.revoke(refreshToken);
     } catch (IllegalArgumentException ex) {
-      // token já inválido ou inexistente, logout idempotente
+      logger.warn("Logout called with already invalid or non-existent refresh token: {}", ex.getMessage());
     }
   }
 
