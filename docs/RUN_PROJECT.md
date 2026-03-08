@@ -7,19 +7,25 @@
 
 ## 1) Configure environment variables
 
-Create `.env` in repository root (if not present):
+Copy `.env.example` to `.env` and fill in the values:
 
-- `SMTP_HOST`
-- `SMTP_PORT`
-- `SMTP_USERNAME`
-- `SMTP_PASSWORD`
-- `SMTP_FROM`
+```bash
+cp .env.example .env
+```
+
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_FROM`
 - `APP_CONFIRMATION_BASE_URL`
 - `CONFIRMATION_TOKEN_EXPIRATION_HOURS` (optional, default 24)
+- `APP_JWT_ACCESS_TOKEN_EXPIRATION_MINUTES` (optional, default 15)
+- `APP_JWT_REFRESH_TOKEN_EXPIRATION_DAYS` (optional, default 7)
 
 Optional runtime toggle:
 
 - `APP_MAIL_MOCK_ENABLED` (`false` by default)
+
+Production only:
+
+- `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`
 
 ## 2) Start infrastructure (PostgreSQL)
 
@@ -107,13 +113,45 @@ docker compose --profile debug logs -f app-debug
 
 > Use the matching profile for `up` and `down`. This avoids containers from another mode keeping the network in use.
 
-## 6) Run tests
+## 6) Run app in production mode
+
+### Mode C: Production
+
+All variables must be set as system environment variables — no `.env` file is used in production.
+
+Required variables:
+
+- `SPRING_DATASOURCE_URL`, `SPRING_DATASOURCE_USERNAME`, `SPRING_DATASOURCE_PASSWORD`
+- `SMTP_HOST`, `SMTP_PORT`, `SMTP_USERNAME`, `SMTP_PASSWORD`, `SMTP_FROM`
+- `APP_CONFIRMATION_BASE_URL`
+
+Start:
+
+```bash
+docker compose --profile production up --build
+```
+
+Stop:
+
+```bash
+docker compose --profile production down
+```
+
+View logs:
+
+```bash
+docker compose --profile production logs -f app-prod
+```
+
+> Production uses `application-prod.yaml`: no SQL debug logs, `restart: unless-stopped`, and reads all credentials from system environment variables.
+
+## 7) Run tests
 
 ```bash
 ./gradlew test
 ```
 
-## 7) Useful logs
+## 8) Useful logs
 
 Application logs:
 

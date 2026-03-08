@@ -203,6 +203,19 @@ The app runs on `http://localhost:8080` and connects to the database service def
 - Stop services:
    - `docker compose --profile debug down`
 
+### Production mode
+
+All variables must be set as system environment variables — no `.env` file is used in production. See [docs/RUN_PROJECT.md](docs/RUN_PROJECT.md) for the full list of required variables.
+
+- Start:
+   - `docker compose --profile production up --build`
+- Logs:
+   - `docker compose --profile production logs -f app-prod`
+- Stop:
+   - `docker compose --profile production down`
+
+Uses `application-prod.yaml`: reduced logging, no SQL debug, `restart: unless-stopped`.
+
 ### Email behavior
 
 - Default behavior uses real SMTP email service.
