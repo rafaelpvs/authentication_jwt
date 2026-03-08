@@ -12,7 +12,9 @@ import org.springframework.security.config.annotation.web.configurers.AbstractHt
 import org.springframework.security.config.http.SessionCreationPolicy;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.security.oauth2.server.resource.web.BearerTokenAuthenticationFilter;
 import org.springframework.security.web.SecurityFilterChain;
+import br.com.rafaelpvs.authentication_jwt.infrastructure.security.JwtTokenVersionFilter;
 
 @Configuration
 @EnableMethodSecurity(jsr250Enabled = true)
@@ -28,7 +30,7 @@ public class SecurityConfig {
   }
 
   @Bean
-  public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+  public SecurityFilterChain securityFilterChain(HttpSecurity http, JwtTokenVersionFilter jwtTokenVersionFilter) throws Exception {
     return http
         .csrf(AbstractHttpConfigurer::disable)
         .formLogin(AbstractHttpConfigurer::disable)
@@ -37,6 +39,7 @@ public class SecurityConfig {
             .requestMatchers("/auth/register", "/auth/confirm", "/auth/login", "/auth/refresh").permitAll()
             .anyRequest().authenticated())
         .oauth2ResourceServer(oauth2 -> oauth2.jwt(Customizer.withDefaults()))
+        .addFilterAfter(jwtTokenVersionFilter, BearerTokenAuthenticationFilter.class)
         .build();
   }
 }
