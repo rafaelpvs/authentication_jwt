@@ -15,8 +15,12 @@ import br.com.rafaelpvs.authentication_jwt.infrastructure.mapper.UserMapper;
 import jakarta.validation.Valid;
 import lombok.AllArgsConstructor;
 
+import java.util.UUID;
+
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -72,6 +76,13 @@ public class AuthController {
   @PostMapping("/logout")
   public ResponseEntity<Void> logout(@Valid @RequestBody LogoutRequest request) {
     loginService.logout(request.refreshToken());
+    return ResponseEntity.noContent().build();
+  }
+
+  @PostMapping("/logout-all")
+  public ResponseEntity<Void> logoutAll(@AuthenticationPrincipal Jwt jwt) {
+    var userId = UUID.fromString(jwt.getSubject());
+    loginService.logoutAll(userId);
     return ResponseEntity.noContent().build();
   }
 }

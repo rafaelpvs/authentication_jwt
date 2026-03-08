@@ -150,6 +150,12 @@ Typical claims included in the JWT:
 - Confirmation token marked as used after validation
 - Expired/invalid tokens rejected
 
+### Login, Logout & Token Management
+- Login validates credentials and account status, issues access + refresh tokens
+- Refresh tokens are persisted and versioned; refresh rotates the token
+- Logout (current device): revokes the current refresh token
+- Logout (all devices): increments user token version and deletes all refresh tokens, invalidating every active session on next validation
+
 ## Configuration (High-Level)
 
 Common configuration areas include:

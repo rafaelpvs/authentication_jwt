@@ -65,6 +65,14 @@ public class LoginService {
     }
   }
 
+  @Transactional
+  public void logoutAll(UUID userId) {
+    var user = userService.findByIdOrThrow(userId);
+    user.setTokenVersion(user.getTokenVersion() + 1);
+    userService.save(user);
+    jwtRefreshTokenService.revokeAllForUser(userId);
+  }
+
   private UUID extractUserId(String refreshToken) {
     try {
       return jwtRefreshTokenService.extractUserId(refreshToken);

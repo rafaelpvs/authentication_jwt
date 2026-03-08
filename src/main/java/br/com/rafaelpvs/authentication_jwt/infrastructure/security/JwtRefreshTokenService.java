@@ -83,6 +83,11 @@ public class JwtRefreshTokenService {
     }
   }
 
+  @Transactional
+  public void revokeAllForUser(UUID userId) {
+    refreshTokenRepository.deleteByUserId(userId);
+  }
+
   private RefreshToken findActiveToken(String refreshToken) {
     var tokenHash = hash(refreshToken);
     var storedRefreshToken = refreshTokenRepository.findByTokenHash(tokenHash)
