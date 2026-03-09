@@ -6,6 +6,7 @@ import br.com.rafaelpvs.authentication_jwt.domain.user.ConfirmationToken;
 import br.com.rafaelpvs.authentication_jwt.domain.user.User;
 import br.com.rafaelpvs.authentication_jwt.domain.user.UserStatus;
 import br.com.rafaelpvs.authentication_jwt.infrastructure.persistence.ConfirmationTokenRepository;
+import br.com.rafaelpvs.authentication_jwt.infrastructure.security.TokenHashUtil;
 import lombok.AllArgsConstructor;
 
 import org.springframework.stereotype.Service;
@@ -29,7 +30,8 @@ public class EmailConfirmationService {
   }
 
   private ConfirmationToken getConfirmationTokenOrThrow(String token) {
-    return confirmationTokenRepository.findByToken(token)
+    var tokenHash = TokenHashUtil.hash(token);
+    return confirmationTokenRepository.findByToken(tokenHash)
         .orElseThrow(() -> new ConfirmationTokenException("Invalid confirmation token"));
   }
 

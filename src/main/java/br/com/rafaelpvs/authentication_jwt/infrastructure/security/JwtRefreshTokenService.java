@@ -5,9 +5,6 @@ import br.com.rafaelpvs.authentication_jwt.domain.user.User;
 import br.com.rafaelpvs.authentication_jwt.infrastructure.config.JwtProperties;
 import br.com.rafaelpvs.authentication_jwt.infrastructure.persistence.RefreshTokenRepository;
 
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.time.LocalDateTime;
 import java.util.Base64;
@@ -22,7 +19,6 @@ public class JwtRefreshTokenService {
 
   private static final SecureRandom SECURE_RANDOM = new SecureRandom();
   private static final Base64.Encoder BASE64_URL_ENCODER = Base64.getUrlEncoder().withoutPadding();
-  private static final Base64.Encoder BASE64_STANDARD_ENCODER = Base64.getEncoder();
   private static final int REFRESH_TOKEN_BYTES = 64;
 
   private final JwtProperties jwtProperties;
@@ -36,7 +32,7 @@ public class JwtRefreshTokenService {
 
     var refreshToken = RefreshToken.builder()
         .user(user)
-        .tokenHash(hash(refreshTokenValue))
+        .tokenHash(TokenHashUtil.hash(refreshTokenValue))
         .tokenVersion(user.getTokenVersion())
         .expiresAt(LocalDateTime.now().plusDays(jwtProperties.getRefreshTokenExpirationDays()))
         .build();
@@ -73,7 +69,7 @@ public class JwtRefreshTokenService {
 
   @Transactional
   public void revoke(String refreshToken) {
-    var tokenHash = hash(refreshToken);
+    var tokenHash = TokenHashUtil.hash(refreshToken);
     var storedRefreshToken = refreshTokenRepository.findByTokenHash(tokenHash)
         .orElseThrow(() -> new IllegalArgumentException("Invalid refresh token"));
 
@@ -89,7 +85,7 @@ public class JwtRefreshTokenService {
   }
 
   private RefreshToken findActiveToken(String refreshToken) {
-    var tokenHash = hash(refreshToken);
+    var tokenHash = TokenHashUtil.hash(refreshToken);
     var storedRefreshToken = refreshTokenRepository.findByTokenHash(tokenHash)
         .orElseThrow(() -> new IllegalArgumentException("Invalid refresh token"));
 
@@ -100,13 +96,4 @@ public class JwtRefreshTokenService {
     return storedRefreshToken;
   }
 
-  private String hash(String refreshToken) {
-    try {
-      var digest = MessageDigest.getInstance("SHA-256");
-      var hashBytes = digest.digest(refreshToken.getBytes(StandardCharsets.UTF_8));
-      return BASE64_STANDARD_ENCODER.encodeToString(hashBytes);
-    } catch (NoSuchAlgorithmException ex) {
-      throw new IllegalStateException("SHA-256 algorithm unavailable", ex);
-    }
-  }
 }

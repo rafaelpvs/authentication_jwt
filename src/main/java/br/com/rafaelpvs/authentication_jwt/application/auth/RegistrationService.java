@@ -10,6 +10,7 @@ import br.com.rafaelpvs.authentication_jwt.infrastructure.mapper.ConfirmationTok
 import br.com.rafaelpvs.authentication_jwt.infrastructure.persistence.ConfirmationTokenRepository;
 import lombok.AllArgsConstructor;
 
+import br.com.rafaelpvs.authentication_jwt.infrastructure.security.TokenHashUtil;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.core.env.Environment;
@@ -57,8 +58,9 @@ public class RegistrationService {
 
   private String createAndSaveConfirmationToken(String email) {
     var token = UUID.randomUUID().toString();
+    var tokenHash = TokenHashUtil.hash(token);
     var expiresAt = LocalDateTime.now().plusHours(confirmTokenProperties.getExpirationHours());
-    var confirmationToken = confirmationTokenMapper.toConfirmationToken(token, email, expiresAt);
+    var confirmationToken = confirmationTokenMapper.toConfirmationToken(tokenHash, email, expiresAt);
     confirmationTokenRepository.save(confirmationToken);
     return token;
   }
